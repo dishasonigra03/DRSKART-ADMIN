@@ -90,7 +90,46 @@ const getAdminFunnelStats = async (period = 30) => {
 };
 
 // --- 5. FEATURE FLAGS ADMIN ---
+const DEFAULT_FEATURE_FLAGS = [
+    {
+        key: 'home_just_arrived',
+        is_enabled: false,
+        name: 'Just Arrived Section',
+        description: 'Show the Just Arrived newest equipment section on the app home dashboard.'
+    },
+    {
+        key: 'home_brand_details',
+        is_enabled: false,
+        name: 'Detailed Brand Sections',
+        description: 'Show expandable detailed brand cards for all 15 top medical brands on the app home dashboard.'
+    },
+    {
+        key: 'home_certified_refurbished',
+        is_enabled: false,
+        name: 'Certified Refurbished Section',
+        description: 'Show the Certified Refurbished equipment showcase on the app home dashboard.'
+    },
+    {
+        key: 'home_why_choose_us',
+        is_enabled: false,
+        name: "Why Choose Dr's Kart Section",
+        description: "Show the Why Choose Dr's Kart trust & value-proposition section on the app home dashboard."
+    }
+];
+
+const ensureDefaultFeatureFlags = async () => {
+    for (const flag of DEFAULT_FEATURE_FLAGS) {
+        await db.query(
+            `INSERT INTO feature_flags (key, is_enabled, name, description)
+             VALUES ($1, $2, $3, $4)
+             ON CONFLICT (key) DO NOTHING`,
+            [flag.key, flag.is_enabled, flag.name, flag.description]
+        );
+    }
+};
+
 const updateFeatureFlag = async (key, is_enabled) => {
+    await ensureDefaultFeatureFlags();
     const result = await db.query(
         "UPDATE feature_flags SET is_enabled = $1, updated_at = CURRENT_TIMESTAMP WHERE key = $2 RETURNING *",
         [Boolean(is_enabled), key]
@@ -100,6 +139,7 @@ const updateFeatureFlag = async (key, is_enabled) => {
 };
 
 const getFeatureFlags = async () => {
+    await ensureDefaultFeatureFlags();
     const result = await db.query("SELECT * FROM feature_flags ORDER BY key ASC");
     const flags = {};
     result.rows.forEach(r => {

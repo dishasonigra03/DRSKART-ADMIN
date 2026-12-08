@@ -12,6 +12,7 @@ import { AdminPromotions } from "../pages/admin/AdminPromotions";
 import { AdminTickets } from "../pages/admin/AdminTickets";
 import { AdminReports } from "../pages/admin/AdminReports";
 import { AdminServices } from "../pages/admin/AdminServices";
+import { AdminFeatureFlags } from "../pages/admin/AdminFeatureFlags";
 
 export function AppRoutes() {
   return (
@@ -33,6 +34,7 @@ export function AppRoutes() {
           <Route path="tickets" element={<AdminTickets />} />
           <Route path="reports" element={<AdminReports />} />
           <Route path="services" element={<AdminServices />} />
+          <Route path="feature-flags" element={<AdminFeatureFlags />} />
         </Route>
       </Route>
 

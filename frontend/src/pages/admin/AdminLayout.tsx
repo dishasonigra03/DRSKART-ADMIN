@@ -15,6 +15,7 @@ import {
   LifeBuoy,
   AlertOctagon,
   Wrench,
+  ToggleRight,
 } from "lucide-react";
 import { useAdminStats } from "@/hooks/useAdminKyc";
 
@@ -28,6 +29,7 @@ const NAV_ITEMS = [
   { label: "Service Bookings", href: "/admin/services", icon: Wrench },
   { label: "Deal Funnel", href: "/admin/deals", icon: TrendingUp },
   { label: "Manage Users", href: "/admin/users", icon: Users },
+  { label: "Feature Flags", href: "/admin/feature-flags", icon: ToggleRight },
   { label: "Security & IPs", href: "/admin/security", icon: ShieldAlert },
 ];
 
